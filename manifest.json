@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Coursera Gemini Solver",
+  "version": "1.0.0",
+  "description": "Auto-solve Coursera assignments using Gemini 3 Flash.",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.coursera.org/*"],
+      "js": ["src/content.tsx"]
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.coursera.org/*",
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}

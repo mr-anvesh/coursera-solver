@@ -1,0 +1,78 @@
+#coursera-gemini-root {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 999999;
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  pointer-events: none;
+}
+
+.crx-gemini-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: auto;
+}
+
+.crx-gemini-btn {
+  background-color: #000000; /* Stark black default */
+  color: #ffffff;
+  border: 4px solid #000000;
+  padding: 14px 28px;
+  border-radius: 0px; 
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 6px 6px 0px #000000;
+  transition: all 0.15s ease-out;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.crx-gemini-btn::before {
+  content: '⚡'; 
+  font-size: 22px;
+}
+
+.crx-gemini-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0px #000000;
+  background-color: #0056d2; /* Coursera Blue */
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.crx-gemini-btn:hover::before {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.crx-gemini-btn:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0px 0px 0px #000000;
+  background-color: #0043a5; /* Darker Coursera Blue */
+}
+
+.crx-gemini-btn:disabled {
+  background-color: #e5e5e5;
+  color: #a3a3a3;
+  border-color: #a3a3a3;
+  box-shadow: 6px 6px 0px #a3a3a3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.crx-gemini-btn:disabled::before {
+  content: '⏳';
+  animation: none;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
